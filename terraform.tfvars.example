@@ -1,0 +1,21 @@
+# Copy to terraform.tfvars and fill in your values.
+
+prefix       = "tofu-stress"
+vm_count     = 100
+flavor_name  = "m1.small"
+image_name   = "ubuntu-24.04"
+network_name = "my-network"
+
+ssh_public_key = "ssh-ed25519 AAAA... user@host"
+
+# Spread across multiple AZs (optional)
+availability_zones = ["nova"]
+
+# Restrict SSH access (recommended)
+allowed_ssh_cidr = "10.0.0.0/8"
+
+# Extra tags
+metadata = {
+  environment = "stress-test"
+  owner       = "platform-team"
+}
